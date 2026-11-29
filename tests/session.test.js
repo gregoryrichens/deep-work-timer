@@ -165,13 +165,10 @@ test('status treats a scrubbed but never started timer as started', () => {
   assert.strictEqual(SM.status(scrubbed, '52/17', 2000), 'paused');
 });
 
-test('clockSeconds: countdown shows time left, count-up time elapsed', () => {
-  assert.strictEqual(SM.clockSeconds('work', 3120, 0, true), 3120);
-  assert.strictEqual(SM.clockSeconds('work', 3120, 1, true), 3119);
-  assert.strictEqual(SM.clockSeconds('rest', 1020, 1020, true), 0);
-  assert.strictEqual(SM.clockSeconds('work', 3120, 1, false), 1);
-  assert.strictEqual(SM.clockSeconds('alarm', 3120, 3120, true), 0);
-  assert.strictEqual(SM.clockSeconds('alarm', 3120, 3120, false), 3120);
-  assert.strictEqual(SM.clockSeconds('done', 1020, 1020, true), 0);
-  assert.strictEqual(SM.clockSeconds('done', 1020, 1020, false), 1020);
+test('clockSeconds counts up through work and rest, and shows the full phase once it ends', () => {
+  assert.strictEqual(SM.clockSeconds('work', 3120, 0), 0);
+  assert.strictEqual(SM.clockSeconds('work', 3120, 1), 1);
+  assert.strictEqual(SM.clockSeconds('rest', 1020, 1019), 1019);
+  assert.strictEqual(SM.clockSeconds('alarm', 3120, 3120), 3120);
+  assert.strictEqual(SM.clockSeconds('done', 1020, 1020), 1020);
 });

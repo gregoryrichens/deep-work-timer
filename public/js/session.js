@@ -86,12 +86,9 @@ var SessionModel = (function() {
     return timer.paused ? 'paused' : 'running';
   }
 
-  // Seconds shown on the clock. A countdown shows the time left in the phase, a count-up the time elapsed.
-  // The alarm and done phases show a finished phase: nothing left, or the full phase.
-  function clockSeconds(phase, totalSec, elapsedSec, countdown) {
-    var inPhase = phase === 'work' || phase === 'rest';
-    if (countdown) return inPhase ? Math.max(0, totalSec - elapsedSec) : 0;
-    return inPhase ? elapsedSec : totalSec;
+  // Seconds shown on the clock: time elapsed in a work or rest phase, the full phase once it has finished.
+  function clockSeconds(phase, totalSec, elapsedSec) {
+    return (phase === 'work' || phase === 'rest') ? elapsedSec : totalSec;
   }
 
   function start(timer, mode, nowMs) {
