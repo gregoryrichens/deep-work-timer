@@ -31,7 +31,7 @@ function modeCfg() { return SessionModel.MODES[S.mode]; }
 function snackMins() { return modeCfg().snackMins; }
 function fmt(sec) { return String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0'); }
 // Solo counts up; a room counts down, so it shows the full focus time before Play.
-function clockSeconds() { return SessionModel.clockSeconds(S.phase, S.totalSeconds, S.elapsedSeconds, isRoom()); }
+function clockSeconds() { return SessionModel.clockSeconds(S.phase, S.totalSeconds, S.elapsedSeconds); }
 
 // Derive the view fields of S from the timer object and the clock. Returns the SessionModel view.
 function derive() {

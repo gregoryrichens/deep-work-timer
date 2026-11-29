@@ -13,7 +13,7 @@ A focused, single-page productivity timer built around two ultradian work/rest p
 - Seven color themes controlled by an interactive dial
 - Audio cues for transitions and movement reminders
 - Keyboard-accessible theme and timer controls
-- Optional shared timer rooms: a host creates a room and shares the link, and everyone sees the same countdown and who's locked in, with an optional room passphrase
+- Optional shared timer rooms: a host creates a room and shares the link, and everyone sees the same clock and who's locked in, with an optional room passphrase
 
 ## Run locally
 
