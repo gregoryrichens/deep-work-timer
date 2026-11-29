@@ -572,7 +572,7 @@
   .tab.active { color: var(--pip-bright); border-bottom-color: var(--pip-bright); background: var(--pip-faint); text-shadow: 0 0 8px var(--pip-glow); }
 
   /* Hang every tab from the top edge the tallest one (create) would have when centered, so the tab bar stays put. */
-  .app-container > .terminal-panel.tabbed { margin: max(0px, calc(50vh - 441px)) auto auto; }
+  .app-container > .terminal-panel.tabbed { margin: max(0px, calc(50vh - 318px)) auto auto; }
 
   .room-heading {
     font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: 6px;
