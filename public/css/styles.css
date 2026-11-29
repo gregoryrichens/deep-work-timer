@@ -572,7 +572,7 @@
   .tab.active { color: var(--pip-bright); border-bottom-color: var(--pip-bright); background: var(--pip-faint); text-shadow: 0 0 8px var(--pip-glow); }
 
   /* Hang every tab from the top edge the tallest one (create) would have when centered, so the tab bar stays put. */
-  .app-container > .terminal-panel.tabbed { margin: max(0px, calc(50vh - 441px)) auto auto; }
+  .app-container > .terminal-panel.tabbed { margin: max(0px, calc(50vh - 318px)) auto auto; }
 
   .room-heading {
     font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: 6px;
@@ -595,6 +595,14 @@
   }
   .config-section .text-input + .checkbox-container { margin-top: 10px; }
   .pass-label { margin-top: 12px; }
+  .playlist-bar:empty { display: none; }
+  .playlist-link {
+    display: block; text-align: center; padding: 8px 10px; margin-bottom: 14px;
+    border: 1px solid var(--pip-dim); border-radius: 2px; background: var(--pip-faint);
+    color: var(--pip-primary); text-decoration: none;
+    font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; letter-spacing: 2px; transition: all 0.25s ease;
+  }
+  .playlist-link:hover, .playlist-link:focus-visible { border-color: var(--pip-bright); color: var(--pip-bright); }
 
   .summary-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
